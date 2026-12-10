@@ -11,9 +11,10 @@
 #define SYSCLK_HZ             144000000u
 
 /* ---------------- IMU ---------------- */
-/* 1 = BMI270 on SPI1 (recommended: PA5 SCK, PA6 MISO, PA7 MOSI, PA4 CS)
- * 0 = BMI270 on I2C1 (PA15 SCL, PB7 SDA), the wiring your bmi270_test already uses */
-#define IMU_USE_SPI           1
+/* 0 = BMI270 on I2C1 (PA15 SCL, PB7 SDA). Default: the 4-pin breakout (VCC/GND/SCL/SDA) is I2C-only.
+ *     400 kHz, a 12-byte read takes ~350 us, which fits the 1 kHz loop.
+ * 1 = BMI270 on SPI1 (PA5 SCK, PA6 MISO, PA7 MOSI, PA4 CS) for a breakout that exposes CS and SDO */
+#define IMU_USE_SPI           0
 
 /* How the BMI270 breakout is mounted. Sensor axes -> body axes (FRD).
  * Default: breakout flat, component side up, its X arrow pointing to the FRONT of the drone.
