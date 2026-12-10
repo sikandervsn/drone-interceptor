@@ -109,24 +109,24 @@ nuts, and check them before every flight.
 
 ---
 
-## 3. Drone: BMI270 IMU, SPI (recommended)
+## 3. Drone: BMI270 IMU, I²C (4-pin breakout: VCC, GND, SCL, SDA)
 
-SPI1 at 9 MHz is faster and more noise-immune than I²C, and leaves the CPU free (a 12-byte read takes
-~15 µs instead of ~350 µs).
+The firmware default is `IMU_USE_SPI 0` (I²C1 at 400 kHz). It's the same wiring your `bmi270_test` used.
 
 | BMI270 breakout pin | STM32 pin | Note |
 |---|---|---|
-| VCC / VIN | **3V3** | |
-| GND | GND | |
-| SCL / SCK | **PA5** | SPI1_SCK |
-| SDA / SDI | **PA7** | SPI1_MOSI |
-| SDO / SA0 | **PA6** | SPI1_MISO |
-| CS / CSB | **PA4** | Chip select (a CS edge puts the BMI270 in SPI mode) |
-| INT1 | **PB0** | Optional, reserved for data-ready |
+| VCC | **3V3** | |
+| GND | **GND** | |
+| SCL | **PA15** | I2C1_SCL |
+| SDA | **PB7** | I2C1_SDA |
 
-* **Keeping your current I²C wiring** (SCL → PA15, SDA → PB7, as in `bmi270_test`): set `IMU_USE_SPI 0`
-  in `config.h`. It works, just slower. If your breakout has no CS pin, I²C is the only option.
-* Wires under 10 cm, twisted with GND, routed away from ESC and battery leads.
+* The breakout has its own pull-up resistors, so no extra resistors are needed. The firmware finds the
+  address (0x68 or 0x69) automatically.
+* A 12-byte read takes ~350 µs at 400 kHz, which fits the 1 ms loop. I²C is more sensitive to noise than SPI,
+  so keep **wires under 10 cm**, twist SCL and SDA each with a GND wire, and route them **away from ESC
+  and battery leads**.
+* **Board with CS and SDO pins?** Use SPI instead (faster, more noise-immune): SCL → PA5, SDA → PA7,
+  SDO → PA6, CS → PA4, then set `IMU_USE_SPI 1`.
 
 ### IMU mounting and orientation
 
@@ -185,20 +185,20 @@ if the supply sags.
 
 | Pin | Function | | Pin | Function |
 |---|---|---|---|---|
-| PA0 | M1 rear-right ESC | | PB0 | BMI270 INT1 |
+| PA0 | M1 rear-right ESC | | PB0 | (SPI option) BMI270 INT1 |
 | PA1 | M2 front-right ESC | | PB1 | VBAT sense (ADC) |
 | PA2 | M3 rear-left ESC | | PB6 | Buzzer (optional) |
-| PA3 | M4 front-left ESC | | PB7 | (I²C option) BMI270 SDA |
-| PA4 | BMI270 CS | | PB10 | nRF24 IRQ |
-| PA5 | BMI270 SCK | | PB11 | nRF24 CE |
-| PA6 | BMI270 SDO/MISO | | PB12 | nRF24 CSN |
-| PA7 | BMI270 SDA/MOSI | | PB13 | nRF24 SCK |
+| PA3 | M4 front-left ESC | | PB7 | **BMI270 SDA (I²C)** |
+| PA4 | (SPI option) BMI270 CS | | PB10 | nRF24 IRQ |
+| PA5 | (SPI option) BMI270 SCK | | PB11 | nRF24 CE |
+| PA6 | (SPI option) BMI270 SDO | | PB12 | nRF24 CSN |
+| PA7 | (SPI option) BMI270 SDI | | PB13 | nRF24 SCK |
 | PA11/12 | USB | | PB14 | nRF24 MISO |
 | PA13/14 | SWD | | PB15 | nRF24 MOSI |
-| PA15 | (I²C option) BMI270 SCL | | PC6 / PC13 | LED / KEY |
+| PA15 | **BMI270 SCL (I²C)** | | PC6 / PC13 | LED / KEY |
 
 Why these pins: all four motors are on **one 32-bit timer** (TIM2), so every pulse starts at the same instant.
-IMU and radio get **separate SPI buses**, so radio traffic can never delay a gyro read. All pins avoid
+IMU (I²C1) and radio (SPI2) are on separate buses, so radio traffic can never delay a gyro read. All pins avoid
 USB, SWD and BOOT0 (PB8).
 
 ---
