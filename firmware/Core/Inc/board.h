@@ -7,11 +7,13 @@
  *  Motor 2 (front R)   PA1    TIM2_CH2  AF1
  *  Motor 3 (rear  L)   PA2    TIM2_CH3  AF1
  *  Motor 4 (front L)   PA3    TIM2_CH4  AF1
- *  BMI270 CS           PA4    GPIO out
- *  BMI270 SCK          PA5    SPI1_SCK  AF5
- *  BMI270 MISO (SDO)   PA6    SPI1_MISO AF5
- *  BMI270 MOSI (SDA)   PA7    SPI1_MOSI AF5
- *  BMI270 INT1         PB0    GPIO in (reserved, polled today)
+ *  BMI270 SCL (default) PA15  I2C1_SCL  AF4
+ *  BMI270 SDA (default) PB7   I2C1_SDA  AF4
+ *  (SPI option) CS     PA4    GPIO out
+ *  (SPI option) SCK    PA5    SPI1_SCK  AF5
+ *  (SPI option) MISO   PA6    SPI1_MISO AF5
+ *  (SPI option) MOSI   PA7    SPI1_MOSI AF5
+ *  (SPI option) INT1   PB0    GPIO in (reserved, polled today)
  *  VBAT sense          PB1    ADC1_IN12
  *  nRF24 IRQ           PB10   GPIO in (reserved, polled today)
  *  nRF24 CE            PB11   GPIO out
@@ -19,8 +21,6 @@
  *  nRF24 SCK           PB13   SPI2_SCK  AF5
  *  nRF24 MISO          PB14   SPI2_MISO AF5
  *  nRF24 MOSI          PB15   SPI2_MOSI AF5
- *  (I2C option) SCL    PA15   I2C1_SCL  AF4
- *  (I2C option) SDA    PB7    I2C1_SDA  AF4
  *  Buzzer (optional)   PB6    GPIO out (via NPN transistor)
  *  LED (on board)      PC6
  *  USB                 PA11/PA12
