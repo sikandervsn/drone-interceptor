@@ -1,0 +1,33 @@
+# ---- Local only: model, planner, notes (do NOT push) ----
+local/
+model/
+*.blend
+*.blend1
+*.stl
+*.3mf
+*.step
+*.stp
+*.obj
+*.fbx
+*.f3d
+*.gcode
+*.cuba
+*.zip
+*.JPG
+*.jpg
+*.png
+*.mp4
+
+# ---- Build output ----
+build/
+*.o
+*.elf
+*.bin
+*.map
+*.hex
+
+# ---- Logs / tools ----
+logs/
+__pycache__/
+*.pyc
+.vscode/
