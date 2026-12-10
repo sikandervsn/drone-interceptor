@@ -5,7 +5,7 @@ A from-scratch quadcopter flight stack.
 | | Hardware |
 |---|---|
 | Flight controller | STM32G431CBU6 (WeAct core board), 144 MHz, 1 kHz control loop |
-| IMU | Bosch BMI270 (SPI, I²C optional) |
+| IMU | Bosch BMI270 (I²C, SPI optional) |
 | Radio | nRF24L01+ PA/LNA, 2.4 GHz, 250 kbps, telemetry in ack payloads |
 | Ground station | ESP32 DevKit V1 + 2 analog joysticks + nRF24L01+ PA/LNA |
 | Power | A2212 2200KV motors, 6" 2-blade props, 40 A ESCs, 3S 2200 mAh 60C LiPo |
